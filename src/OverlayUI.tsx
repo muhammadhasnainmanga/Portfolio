@@ -41,14 +41,16 @@ export default function OverlayUI() {
   }
 
   return <>
-    <button
-      className={`piece-label is-projects project-anchor-label ${selected === 'projects' ? 'is-selected' : ''} ${selected && selected !== 'projects' ? 'is-dimmed' : ''}`}
-      onClick={() => selectPiece('projects')}
-      aria-label="Open Projects"
-      aria-pressed={selected === 'projects'}
-    >
-      <span>✳</span>Projects
-    </button>
+    {portfolioSections.map((section, index) => (
+      <div key={section.id} id={`board-label-${section.id}`} className="board-label-anchor">
+        <div className="board-label-arrival" style={{ animationDelay: `${1100 + index * 105}ms` }}>
+          <button className={`piece-label ${selected === section.id ? 'is-selected' : selected ? 'is-dimmed' : ''}`}
+            onClick={() => selectPiece(section.id)} aria-label={`Open ${section.label}`} aria-pressed={selected === section.id}>
+            <span aria-hidden="true">{section.icon}</span>{section.label}
+          </button>
+        </div>
+      </div>
+    ))}
     <button className="sound-button sound-control" onClick={toggle} aria-label={muted ? 'Turn nature sounds on' : 'Mute nature sounds'} title={muted ? 'Turn nature sounds on' : 'Mute nature sounds'}>
       {muted ? <VolumeX size={16}/> : <AudioLines size={16}/>}
     </button>

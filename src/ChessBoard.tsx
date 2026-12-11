@@ -4,7 +4,7 @@ import { ContactShadows, OrbitControls } from '@react-three/drei'
 import { gsap } from 'gsap'
 import * as THREE from 'three'
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib'
-import { ChessPiece, FloatingPieceLabel } from './ChessPiece'
+import { ChessPiece } from './ChessPiece'
 import { showcases } from './data'
 import { usePortfolioStore } from './usePortfolioStore'
 import LandscapeBackdrop from './LandscapeBackdrop'
@@ -247,12 +247,9 @@ function Scene(){
       <meshPhysicalMaterial map={green?marble:oak} color={green?(index%3===0?'#b0bba5':'#a5b49a'):(index%4===0?'#fffaf0':'#fff')} roughness={green ? .34 : .58} metalness={green ? .04 : 0} clearcoat={green ? .16 : .06} clearcoatRoughness={.48}/>
     </mesh>)}
     {pieces.map(p=><ChessPiece key={p.id} {...p}/>)}
-    <FloatingPieceLabel id="skills"/>
-    <FloatingPieceLabel id="about"/>
-    <FloatingPieceLabel id="achievements"/>
     <BoardSnowfall/>
     <GlobeArrival/>
-    <ContactShadows position={[.5,-.467,.5]} opacity={.11} scale={10} blur={4.6} far={8}/>
+    <ContactShadows frames={1} position={[.5,-.467,.5]} opacity={.11} scale={10} blur={4.6} far={8}/>
     <OrbitControls makeDefault target={[.5,0,.5]} enablePan={false} minDistance={8.5} maxDistance={22} maxPolarAngle={Math.PI/2.25} minPolarAngle={.35} enableDamping dampingFactor={.08} rotateSpeed={.36}/>
     <CameraChoreography/>
   </>

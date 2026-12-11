@@ -1,9 +1,9 @@
-import { Html } from '@react-three/drei'
+import { useFrame } from '@react-three/fiber'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import * as THREE from 'three'
 import { usePortfolioStore, type PieceType } from './usePortfolioStore'
-import { boardTopAt, portfolioSections, type SectionId } from './data'
+import { boardTopAt, type SectionId } from './data'
 
 const ivory = '#f5f1e7'
 const gold = '#b99b65'
@@ -56,6 +56,24 @@ export function ChessPiece({ id, type, square }: { id: SectionId; type: PieceTyp
   const selected = usePortfolioStore((s) => s.selectedPiece === id)
   const selectPiece = usePortfolioStore((s) => s.selectPiece)
   const height = heights[type]
+  const anchor = useMemo(() => new THREE.Vector3(), [])
+  const label = useRef<HTMLElement | null>(null)
+  const lastPixel = useRef(new THREE.Vector2(Infinity, Infinity))
+  useFrame(({ camera, size }) => {
+    if (!group.current) return
+    if (!label.current?.isConnected) label.current = document.getElementById(`board-label-${id}`)
+    const element = label.current
+    if (!element) return
+    anchor.set(0, height + (type === 'king' ? .32 : .16), 0)
+    group.current.localToWorld(anchor)
+    anchor.project(camera)
+    const x = (anchor.x + 1) * size.width / 2
+    const y = (1 - anchor.y) * size.height / 2
+    if (Math.abs(lastPixel.current.x - x) < .12 && Math.abs(lastPixel.current.y - y) < .12) return
+    lastPixel.current.set(x, y)
+    element.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) translate(-50%, -100%)`
+    if (!element.dataset.ready) element.dataset.ready = 'true'
+  })
   const horseHead = useMemo(makeHorseHead, [])
   useEffect(() => () => horseHead.dispose(), [horseHead])
 
@@ -106,21 +124,4 @@ export function ChessPiece({ id, type, square }: { id: SectionId; type: PieceTyp
       <pointLight position={[0,.72,0]} color="#f0d79d" intensity={.45} distance={1.45} decay={2}/>
     </>}
   </group>
-}
-
-// Keep the main destination labels independent of their meshes so they're not
-// clipped or hidden by piece geometry while the opening camera settles.
-export function FloatingPieceLabel({ id }: { id: SectionId }) {
-  const selectedPiece = usePortfolioStore((s) => s.selectedPiece)
-  const selectPiece = usePortfolioStore((s) => s.selectPiece)
-  const section = portfolioSections.find((item) => item.id === id)!
-  const selected = selectedPiece === id
-  const [x,z] = section.position
-  const choose = (event: { stopPropagation: () => void }) => { event.stopPropagation(); selectPiece(id) }
-
-  return <Html position={[x,boardTopAt(x,z)+heights[section.piece]+(id === 'projects' ? .62 : .3),z]} center distanceFactor={id === 'projects' ? 11 : 10} zIndexRange={[2147483647,2147483647]}>
-    <button className={`piece-label ${id === 'projects' ? 'is-projects' : 'is-skills'} ${selected ? 'is-selected' : ''} ${selectedPiece && !selected ? 'is-dimmed' : ''}`} onClick={choose} aria-label={`Open ${section.label}`} aria-pressed={selected}>
-      <span>{section.icon}</span>{section.label}
-    </button>
-  </Html>
 }

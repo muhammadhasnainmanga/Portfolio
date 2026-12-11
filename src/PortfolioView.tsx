@@ -69,6 +69,7 @@ function PortfolioView() {
     return { '--dock-scale': scale, '--dock-shift': `${(1 - scale) * 40}px` } as CSSProperties
   }
   const trackDockPointer = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType === "touch") return
     const items = [...event.currentTarget.querySelectorAll<HTMLElement>('[data-dock-item]')]
     let nearest = -1
     let distance = Infinity
