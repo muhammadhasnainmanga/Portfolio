@@ -12,6 +12,7 @@ export default function OverlayUI() {
   const toggle = usePortfolioStore(s => s.toggleMute)
   const detail = usePortfolioStore(s => s.setDetail)
   const focusShowcase = usePortfolioStore(s => s.focusShowcase)
+  const selectPiece = usePortfolioStore(s => s.selectPiece)
   const clearSelection = usePortfolioStore(s => s.clearSelection)
   const [slideIndex, setSlideIndex] = useState(0)
 
@@ -40,6 +41,14 @@ export default function OverlayUI() {
   }
 
   return <>
+    <button
+      className={`piece-label is-projects project-anchor-label ${selected === 'projects' ? 'is-selected' : ''} ${selected && selected !== 'projects' ? 'is-dimmed' : ''}`}
+      onClick={() => selectPiece('projects')}
+      aria-label="Open Projects"
+      aria-pressed={selected === 'projects'}
+    >
+      <span>✳</span>Projects
+    </button>
     <button className="sound-button sound-control" onClick={toggle} aria-label={muted ? 'Turn nature sounds on' : 'Mute nature sounds'} title={muted ? 'Turn nature sounds on' : 'Mute nature sounds'}>
       {muted ? <VolumeX size={16}/> : <AudioLines size={16}/>}
     </button>

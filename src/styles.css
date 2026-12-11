@@ -69,6 +69,7 @@
 @media(prefers-reduced-motion:reduce){.snowfall-flake{animation-duration:30s!important}}
 .stage{background:linear-gradient(180deg,#dce8eb 0%,#e7eff0 48%,#f0f3f1 100%)}
 .stage canvas{z-index:1!important;background:transparent}
+.project-anchor-label{position:absolute;z-index:5;left:50%;top:clamp(96px,23vh,174px);transform:translateX(-50%);pointer-events:auto}
 
 /* Two-mode navigation and a low-key utility row keep the top bar focused. */
 .view-topbar{position:fixed;top:18px;left:50%;right:auto;width:274px;min-height:52px;padding:5px;transform:translateX(-50%);justify-content:center;z-index:20}
@@ -788,6 +789,9 @@
 .piece-label.is-selected{opacity:1;transform:translateY(-4px) scale(1.055);animation:piece-label-select .42s cubic-bezier(.2,.8,.2,1) both}
 .piece-label.is-projects{border-color:rgba(255,255,255,.98);background:rgba(255,255,251,.96);box-shadow:0 7px 22px rgba(43,57,43,.18)}
 @keyframes piece-label-select{0%{transform:translateY(0) scale(.97)}55%{transform:translateY(-6px) scale(1.08)}100%{transform:translateY(-4px) scale(1.055)}}
+.project-anchor-label:hover{transform:translate(-50%,-2px)}
+.project-anchor-label.is-selected{transform:translate(-50%,-4px) scale(1.055);animation:project-label-select .42s cubic-bezier(.2,.8,.2,1) both}
+@keyframes project-label-select{0%{transform:translate(-50%,0) scale(.97)}55%{transform:translate(-50%,-6px) scale(1.08)}100%{transform:translate(-50%,-4px) scale(1.055)}}
 @media(prefers-reduced-motion:reduce){.piece-label,.piece-label.is-selected{animation:none;transition:none}}
 
 /* 2D project and certificate details expand in place for quick recruiter scanning. */

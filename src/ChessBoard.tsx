@@ -247,7 +247,6 @@ function Scene(){
       <meshPhysicalMaterial map={green?marble:oak} color={green?(index%3===0?'#b0bba5':'#a5b49a'):(index%4===0?'#fffaf0':'#fff')} roughness={green ? .34 : .58} metalness={green ? .04 : 0} clearcoat={green ? .16 : .06} clearcoatRoughness={.48}/>
     </mesh>)}
     {pieces.map(p=><ChessPiece key={p.id} {...p}/>)}
-    <FloatingPieceLabel id="projects"/>
     <FloatingPieceLabel id="skills"/>
     <FloatingPieceLabel id="about"/>
     <FloatingPieceLabel id="achievements"/>
