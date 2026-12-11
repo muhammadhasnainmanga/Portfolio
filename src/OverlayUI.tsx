@@ -1,0 +1,62 @@
+import { useEffect, useState } from 'react'
+import { ArrowDownRight, AudioLines, ChevronLeft, ChevronRight, VolumeX, X } from 'lucide-react'
+import { showcases, previewCardIds, portfolioSections } from './data'
+import { usePortfolioStore } from './usePortfolioStore'
+
+type CardSlide = { id: string; detailId: string; title: string; description: string }
+
+export default function OverlayUI() {
+  const activeId = usePortfolioStore(s => s.activeId)
+  const selected = usePortfolioStore(s => s.selectedPiece)
+  const muted = usePortfolioStore(s => s.muted)
+  const toggle = usePortfolioStore(s => s.toggleMute)
+  const detail = usePortfolioStore(s => s.setDetail)
+  const focusShowcase = usePortfolioStore(s => s.focusShowcase)
+  const clearSelection = usePortfolioStore(s => s.clearSelection)
+  const [slideIndex, setSlideIndex] = useState(0)
+
+  const activeItem = showcases.find(item => item.id === activeId)
+  const currentSection = portfolioSections.find(section => section.id === selected)
+  const sectionItems = selected ? previewCardIds[selected]
+    .map(id => showcases.find(item => item.id === id))
+    .filter((item): item is (typeof showcases)[number] => Boolean(item)) : []
+
+  const slides: CardSlide[] = selected === 'skills' && activeItem?.previewItems?.length
+    ? activeItem.previewItems.map((item, index) => ({ id: `skills-${index}`, detailId: activeItem.id, ...item }))
+    : sectionItems.map(item => ({ id: item.id, detailId: item.id, title: item.title, description: item.description }))
+
+  useEffect(() => {
+    const selectedIndex = slides.findIndex(slide => slide.detailId === activeId)
+    setSlideIndex(Math.max(0, selectedIndex))
+  }, [activeId, selected])
+
+  const slide = slides[Math.min(slideIndex, Math.max(0, slides.length - 1))]
+  const moveSlide = (direction: -1 | 1) => {
+    setSlideIndex(index => (index + direction + slides.length) % slides.length)
+  }
+  const openDetails = () => {
+    if (slide && slide.detailId !== activeId) focusShowcase(slide.detailId)
+    detail(true)
+  }
+
+  return <>
+    <button className="sound-button sound-control" onClick={toggle} aria-label={muted ? 'Turn nature sounds on' : 'Mute nature sounds'} title={muted ? 'Turn nature sounds on' : 'Mute nature sounds'}>
+      {muted ? <VolumeX size={16}/> : <AudioLines size={16}/>}
+    </button>
+    {activeItem && slide && <aside className="preview-card glass has-item" aria-live="polite">
+      <button className="card-close" onClick={clearSelection} aria-label="Close project card" title="Close card"><X size={14}/></button>
+      <div className="card-topline">
+        <span className="eyebrow">{currentSection?.label ?? 'Welcome'}</span>
+        {slides.length > 1 && <span className="card-count">{String(slideIndex + 1).padStart(2, '0')} <i/> {String(slides.length).padStart(2, '0')}</span>}
+      </div>
+      <h2 key={slide.id} className="preview-slide-title">{slide.title}</h2>
+      <p key={`${slide.id}-description`} className="card-description">{slide.description}</p>
+      {slides.length > 1 && <div className="preview-card-pagination" aria-label="Browse portfolio items">
+        <button onClick={() => moveSlide(-1)} aria-label="Previous item"><ChevronLeft size={15}/></button>
+        <div className="preview-card-progress" aria-hidden="true">{slides.map((entry, index) => <span key={entry.id} className={index === slideIndex ? 'is-active' : ''}/>)}</div>
+        <button onClick={() => moveSlide(1)} aria-label="Next item"><ChevronRight size={15}/></button>
+      </div>}
+      <button className="explore-button" onClick={openDetails}>Explore full details <ArrowDownRight size={15}/></button>
+    </aside>}
+  </>
+}
