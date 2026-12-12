@@ -20,9 +20,9 @@ type Skill = { name: string; icon?: SimpleMark; fallback?: LucideIcon; color?: s
 const skillPills: Skill[] = [
   { name: 'Node.js', icon: siNodedotjs }, { name: 'Express.js', icon: siExpress },
   { name: 'Python / FastAPI', icon: siPython }, { name: 'REST APIs', fallback: Network, color: '#4e7e86' },
-  { name: 'PostgreSQL / MySQL', icon: siPostgresql }, { name: 'JWT & Auth', icon: siJsonwebtokens },
+  { name: 'PostgreSQL / MySQL', icon: siPostgresql }, { name: 'Azure', fallback: Cloud, color: '#1687cf' },
   { name: 'React', icon: siReact }, { name: 'JavaScript', icon: siJavascript },
-  { name: 'Azure', fallback: Cloud, color: '#1687cf' }, { name: 'Cloudflare & R2', icon: siCloudflare },
+  { name: 'JWT & Auth', icon: siJsonwebtokens }, { name: 'Cloudflare & R2', icon: siCloudflare },
   { name: 'Cloudinary', icon: siCloudinary }, { name: 'Selenium', icon: siSelenium },
   { name: 'Git', icon: siGit }, { name: 'C++', icon: siCplusplus },
 ]
@@ -142,14 +142,17 @@ export default function PortfolioView() {
               <span className="reference-logo convex-logo"><img src={projectMedia[index].logo} alt=""/></span>
               <span className="reference-row-copy"><span className="reference-row-heading"><b>{item.title}</b><ChevronDown size={15}/></span><small>{item.category}</small></span>
             </button>
-            <a className="project-website" href={item.link?.url} target="_blank" rel="noreferrer" aria-label={`Visit ${item.title} website`}><Globe size={14}/>Website<ArrowUpRight size={13}/></a>
+            <div className="project-links-inline">
+              <a className="project-website project-live" href={item.link?.url} target="_blank" rel="noreferrer" title="Visit live website" aria-label={`Visit ${item.title} website`}><Globe size={18}/></a>
+              {item.repo?.url && <a className="project-website project-github" href={item.repo.url} target="_blank" rel="noreferrer" title="View source on GitHub" aria-label={`View ${item.title} GitHub repository`}><Github size={17}/></a>}
+            </div>
           </div>
           <p className="experience-summary">{item.description}</p>
-          <div className="reference-skill-pills">{item.tags.map(tag => <span className="reference-skill" key={tag}>{tag}</span>)}</div>
           <div className={`reference-inline-collapse ${expandedId === item.id ? 'is-open' : ''}`} id={`project-detail-${item.id}`} inert={expandedId !== item.id}>
             <div className="experience-detail">
+              <p className="project-continuation">{item.highlights.join(' ')}</p>
               <a className="experience-showcase" href={item.link?.url} target="_blank" rel="noreferrer" aria-label={`View ${item.title} live`}><img src={projectMedia[index].screenshot} alt={`${item.title} website preview`} loading="lazy"/></a>
-              <p>{item.detail}</p><ul>{item.highlights.map(text => <li key={text}>{text}</li>)}</ul><a href={item.repo?.url} target="_blank" rel="noreferrer"><Github size={15}/>View GitHub repository<ArrowUpRight size={13}/></a></div>
+            </div>
           </div>
         </article>)}
       </section>
