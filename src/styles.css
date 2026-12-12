@@ -992,3 +992,105 @@
   .portrait-orbit-stage .portrait-orbit { width: min(80vw, 265px); height: 202px; }
   .reference-coursework { margin-left: 0 !important; }
 }
+/* Recruiter view: one project list, readable evidence, and direct contact links. */
+.recruiter-portfolio .reference-hero-copy h1{font-size:38px;line-height:1.08;letter-spacing:-1.2px}
+.recruiter-portfolio .reference-hero-copy>p{line-height:1.65;color:#45564a}
+.recruiter-portfolio p.availability-badge{display:flex;align-items:flex-start;gap:7px;width:fit-content;max-width:100%;margin:0 0 16px;padding:7px 10px;border:1px solid #dde7dc;border-radius:12px;background:#f1f6ee;color:#48694f;font-size:10px;line-height:1.5;text-align:left}
+.availability-badge>span{flex:0 0 6px;height:6px;border-radius:50%;background:#628665;margin-top:4px}
+.profile-email{display:inline-flex;align-items:center;gap:6px;max-width:100%;margin-top:15px;font-size:12px;color:#42664c;overflow-wrap:anywhere}
+.profile-email svg{flex-shrink:0}
+.reference-skill-mark{display:inline-flex;align-items:center;justify-content:center}
+.reference-skill-mark svg{width:16px;height:16px}
+.recruiter-portfolio .fundamentals-copy{margin:19px 0 0;padding:14px 0 0;border-top:1px solid #e4e9e2;font-size:13px;line-height:1.8}
+.convex-logo{position:relative;display:grid;place-items:center;flex-shrink:0;background:radial-gradient(circle at 35% 20%,#fff 25%,#f2f4ee 68%,#dfe5dc);border:1px solid #d8dfd4;border-radius:50%;box-shadow:inset 0 2px 3px #fff,inset 0 -3px 5px #c7d0c354,0 3px 6px #30453216}
+.convex-logo::after{content:"";position:absolute;inset:3px 5px 52%;border-radius:50%;background:linear-gradient(#fff8,#fff0);pointer-events:none}
+.reference-logo.convex-logo img{width:82%;height:82%;object-fit:contain;border-radius:50%}
+.experience-project{padding:0 0 28px;margin-bottom:26px;border-bottom:1px solid #e5e9e3}
+.experience-project:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.experience-heading{display:flex;align-items:center;gap:12px}
+.experience-heading .reference-row{grid-template-columns:42px minmax(0,1fr);flex:1;min-width:0}
+.project-website{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;padding:7px 9px;border:1px solid #dce4d9;border-radius:8px;background:#f5f8f1;color:#42624a;font-size:11px}
+.experience-summary{font-size:14px;line-height:1.75;color:#47544b;margin:12px 0}
+.experience-showcase{display:block;border:1px solid #e0e6dc;border-radius:12px;overflow:hidden;margin-top:16px;background:#f6f8f3}
+.experience-showcase img{display:block;width:100%;height:auto;max-height:310px;object-fit:contain;transition:transform .5s ease}
+.experience-showcase:hover img{transform:scale(1.015)}
+.experience-detail{min-height:0;overflow:hidden;color:#47544b;font-size:13px;line-height:1.8}
+.experience-detail>p{margin:18px 0 10px}
+.experience-detail ul{margin:0 0 14px;padding-left:19px}
+.experience-detail li{margin-bottom:7px}
+.experience-detail>a:not(.experience-showcase),.achievement-profile-links>a{display:inline-flex;align-items:center;gap:7px;color:#41694c;font-size:12px}
+.experience-detail>a:not(.experience-showcase){margin-bottom:4px}
+.achievement-category{margin:0 0 26px;padding:0 0 24px;border-bottom:1px solid #e5e9e3}
+.achievement-category:last-child{border:0;padding:0}
+.achievement-category h3{font-size:15px;margin:0 0 12px;font-weight:650;color:#2b3930}
+.achievement-category p{font-size:13px;line-height:1.7;color:#59645c;margin:8px 0 14px}
+.achievement-profile-links{display:flex;gap:18px;flex-wrap:wrap}
+.rank-badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.rank-badges>a{display:flex;align-items:center;flex-direction:column;gap:9px;padding:15px 7px;border:1px solid #e1e7dc;border-radius:12px;background:#fbfcf9}
+.rank-badges .convex-logo{width:43px;height:43px}
+.rank-badges strong{font-size:11px;text-align:center}
+.badge-stars{font-size:13px;letter-spacing:2px;color:#a27932}
+.certificate-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.certificate-gallery>a{display:flex;flex-direction:column;gap:6px;min-width:0;padding:9px 9px 12px;border:1px solid #e1e6de;border-radius:11px;background:#fff;transition:box-shadow .25s,border-color .25s}
+.certificate-gallery>a:hover{border-color:#a5baa0;box-shadow:0 5px 18px #3047320e}
+.certificate-gallery img{width:100%;height:auto;aspect-ratio:1.42;object-fit:contain;background:#fafbf8}
+.certificate-gallery strong{display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:5px}
+.certificate-gallery small{font-size:10px;color:#687567}
+.interest-timeline-node.convex-logo img{width:26px;height:29px;object-fit:contain}
+.interest-timeline-node.convex-logo svg{width:24px;height:24px}
+.recruiter-portfolio .reference-contact{padding-top:14px}
+.recruiter-portfolio .reference-contact .availability-badge{margin:18px auto}
+.connection-dock{width:auto!important;gap:10px!important;padding:7px!important}
+.connection-dock>a{width:42px!important;height:42px!important;flex:none!important}
+.recruiter-portfolio .portrait-orbit{animation:electron-orbit 32s linear infinite}
+.recruiter-portfolio .portrait-orbit-sage{animation:electron-orbit 43s linear infinite reverse}
+.recruiter-portfolio .portrait-orbit::after{content:"";position:absolute;left:50%;top:-4px;width:7px;height:7px;border-radius:50%;background:#b7965b;box-shadow:0 0 0 3px #b7965b14}
+.recruiter-portfolio .portrait-orbit-sage::after{background:#698d72}
+@keyframes electron-orbit{from{transform:translateX(-50%) rotate(-19deg)}to{transform:translateX(-50%) rotate(341deg)}}
+@media(max-width:700px){
+ .recruiter-portfolio .reference-hero{grid-template-columns:1fr}
+ .recruiter-portfolio .reference-hero-copy{max-width:100%}
+ .recruiter-portfolio .reference-hero-copy h1{font-size:32px;max-width:340px}
+ .recruiter-portfolio .portrait-orbit-stage{grid-row:2;overflow:visible}
+ .recruiter-portfolio .portrait-orbit{width:220px;height:202px}
+ .experience-heading{align-items:flex-start;gap:7px}
+ .experience-heading .reference-row{grid-template-columns:36px minmax(0,1fr);gap:9px}
+ .experience-heading .reference-row-heading b{font-size:13px}
+ .project-website{font-size:10px;gap:3px;margin-top:9px;padding:7px 6px}
+ .project-website>svg:first-child{display:none}
+ .experience-summary{font-size:13px}
+ .rank-badges{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .certificate-gallery{gap:9px}
+ .certificate-gallery strong{font-size:11px}
+ .reference-contact .profile-email{font-size:12px}
+}
+@media(max-width:350px){.certificate-gallery{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){
+ .recruiter-portfolio .portrait-orbit,.recruiter-portfolio .portrait-orbit-sage{animation:none!important}
+}
+.experience-heading button[aria-expanded="true"] .reference-row-heading svg{transform:rotate(180deg)}
+.experience-heading .reference-row-heading b{white-space:normal;overflow:visible;text-overflow:clip}
+
+.experience-detail .experience-showcase{margin-top:19px;margin-bottom:15px}
+@media(max-width:599px){
+}
+
+.education-rows .education-level{display:block;margin:5px 0 3px;color:#4d6c53;font-size:12px;font-weight:550;line-height:1.4}
+.education-rows .reference-row{align-items:start}
+.education-rows .reference-logo{margin-top:3px}
+
+
+/* Quiet achievement summary, using the same scale and surfaces as the skill pills. */
+.achievement-category .solved-count{margin:0 0 7px;color:#293b2e;font-size:16px;line-height:1.5;font-weight:550}
+.solved-count strong{font-size:27px;letter-spacing:-.6px;font-weight:650;color:#42664b}
+.achievement-category .solved-context{margin:0 0 14px;max-width:52ch;font-size:13px;line-height:1.7}
+.coding-profile-links{display:flex;flex-wrap:wrap;gap:8px}
+.coding-profile-links a{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:6px 10px;border:1px solid #e3e8e1;border-radius:9px;background:#fff;color:#4d5e51;font-size:11px;transition:background .22s,border-color .22s}
+.coding-profile-links a:hover{background:#f5f8f1;border-color:#b6c6b2}
+.coding-profile-links a>svg:first-child{width:16px;height:16px;flex:none}
+.coding-profile-links a>svg:last-child{color:#778775}
+.coding-profile-links a:focus-visible{outline:2px solid #66866a;outline-offset:3px}
+.experience-showcase{padding:8px;background:#f4f6f1;border-color:#e0e5dc}
+.experience-showcase img{max-height:none;height:auto;width:100%;object-fit:contain;border-radius:6px}
+.experience-showcase:hover img{transform:none}
+@media(max-width:599px){.experience-showcase{padding:5px}.coding-profile-links{gap:6px}.coding-profile-links a{padding:7px 8px;min-height:36px}}
