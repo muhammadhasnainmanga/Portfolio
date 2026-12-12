@@ -2,8 +2,8 @@ import problemSolvingBasic from './assets/certificates/problem-solving-basic.web
 import sqlAdvanced from './assets/certificates/sql-advanced.webp'
 import sqlBasic from './assets/certificates/sql-basic.webp'
 import sqlIntermediate from './assets/certificates/sql-intermediate.webp'
-import pastPaperPreview from './assets/pastpaper-preview.png'
-import barberPreview from './assets/szcutz-preview.png'
+import pastPaperPreview from './assets/pastpaper-card-preview.png'
+import barberPreview from './assets/barber-card-preview.png'
 import safeKitchenPreview from './assets/safekitchen-dashboard.png'
 import chessPawn from './assets/chess-pawn.png'
 import codeMark from './assets/competitive-code-mark.png'
@@ -57,7 +57,7 @@ export const socialLinks = [
 export const showcases: Showcase[] = [
   {
     id: 'pastpaper', sectionId: 'projects', category: 'Full-stack product', title: 'Past Paper',
-    description: 'Past papers, textbooks and practice quizzes, all in one study hub. I also rebuilt and uploaded more than 200 papers in a day.',
+    description: 'A full-stack exam portal with quizzes, textbooks, and 200+ reconstructed Sindh Board past papers. I built a Python OCR-to-PDF pipeline with Gemini API and Codex to rebuild and upload 200+ papers in 24 hours.',
     tags: ['Python', 'Gemini API', 'OCR to PDF', 'Cloudflare'], icon: '▤', square: [2, 3],
     detail: 'I built a study hub for Sindh Board students that brings searchable past papers, digital textbooks and interactive quizzes together. I also built a Python OCR-to-PDF workflow using Gemini API and Codex to turn degraded scans into clean, searchable files, then batch-processed and uploaded more than 200 papers in a day.',
     media: [{ src: pastPaperPreview, kind: 'screenshot', alt: 'Screenshot of the PastPaper study portal' }],
@@ -110,8 +110,8 @@ export const showcases: Showcase[] = [
     highlights: ['Build interfaces with React, JavaScript, HTML5 and CSS3.', 'Create backend services and REST APIs with Node.js, Express.js, Python and FastAPI.', 'Work with PostgreSQL and MySQL, authentication, cloud deployment and automation.'],
   },
   {
-    id: 'chess', sectionId: 'about', category: 'Away from the keyboard', title: 'Chess', description: 'I enjoy the patience and pattern-spotting of chess, and have reached 1100+ ELO. I like thinking a few moves ahead and learning from each game.', tags: ['1100+ ELO', 'Strategy'], icon: '♘', square: [-3, 0],
-    detail: 'Chess is one of the ways I enjoy slowing down and thinking a few moves ahead. I have reached 1100+ ELO and enjoy the patterns, trade-offs and steady improvement that come with playing.', highlights: ['Reached 1100+ ELO.', 'Enjoy studying positions and tactics.', 'Like the patient, analytical side of the game.'],
+    id: 'chess', sectionId: 'about', category: 'Away from the keyboard', title: 'Chess', description: 'I enjoy the patience and pattern-spotting of chess, and have reached 1200+ ELO. I like thinking a few moves ahead and learning from each game.', tags: ['1200+ ELO', 'Strategy'], icon: '♘', square: [-3, 0],
+    detail: 'Chess is one of the ways I enjoy slowing down and thinking a few moves ahead. I have reached 1200+ ELO and enjoy the patterns, trade-offs and steady improvement that come with playing.', highlights: ['Reached 1200+ ELO.', 'Enjoy studying positions and tactics.', 'Like the patient, analytical side of the game.'],
     media: [{ src: chessPawn, kind: 'mark', alt: 'Green chess pawn illustration supplied for the portfolio' }],
     link: { label: 'View my Chess.com profile', url: 'https://www.chess.com/member/hasnainrafiq234' },
   },
@@ -162,9 +162,9 @@ export const showcases: Showcase[] = [
       { src: guardsCrest, kind: 'education', alt: 'Guards Public School crest' },
     ],
     highlights: [
-      'Habib University · Computer Engineering studies · 70% scholarship.',
-      'Adamjee Government Science College · Computer Science · 87%.',
-      'Guards Public School · Computer Science · 88%.',
+      'Habib University · Computer Engineering studies  70% scholarship.',
+      'Adamjee Government Science College · Computer Science  87%.',
+      'Guards Public School · Computer Science  88%.',
       `Relevant courses: ${courses.join(' · ')}.`,
     ],
   },
