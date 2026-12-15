@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowDownRight, AudioLines, ChevronLeft, ChevronRight, VolumeX, X } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, Github, Globe, AudioLines, ChevronLeft, ChevronRight, VolumeX, X } from 'lucide-react'
 import { showcases, previewCardIds, portfolioSections } from './data'
 import { usePortfolioStore } from './usePortfolioStore'
 
@@ -32,6 +32,7 @@ export default function OverlayUI() {
   }, [activeId, selected])
 
   const slide = slides[Math.min(slideIndex, Math.max(0, slides.length - 1))]
+  const slideItem = showcases.find(item => item.id === slide?.detailId)
   const moveSlide = (direction: -1 | 1) => {
     setSlideIndex(index => (index + direction + slides.length) % slides.length)
   }
@@ -41,6 +42,7 @@ export default function OverlayUI() {
   }
 
   return <>
+    {!selected && <div className="board-discovery-hint">Select a piece to explore <span>Drag to look around</span></div>}
     {portfolioSections.map((section, index) => (
       <div key={section.id} id={`board-label-${section.id}`} className="board-label-anchor">
         <div className="board-label-arrival" style={{ animationDelay: `${1100 + index * 105}ms` }}>
@@ -64,8 +66,12 @@ export default function OverlayUI() {
       <p key={`${slide.id}-description`} className="card-description">{slide.description}</p>
       {slides.length > 1 && <div className="preview-card-pagination" aria-label="Browse portfolio items">
         <button onClick={() => moveSlide(-1)} aria-label="Previous item"><ChevronLeft size={15}/></button>
-        <div className="preview-card-progress" aria-hidden="true">{slides.map((entry, index) => <span key={entry.id} className={index === slideIndex ? 'is-active' : ''}/>)}</div>
+        <div className="preview-card-progress">{slides.map((entry, index) => <button key={entry.id} className={`card-page-dot ${index === slideIndex ? 'is-active' : ''}`} onClick={() => setSlideIndex(index)} aria-label={`Show ${entry.title}`} aria-pressed={index === slideIndex}/>)}</div>
         <button onClick={() => moveSlide(1)} aria-label="Next item"><ChevronRight size={15}/></button>
+      </div>}
+      {selected === 'projects' && <div className="board-project-links">
+        {slideItem?.link && <a href={slideItem.link.url} target="_blank" rel="noreferrer"><Globe size={14}/>Live website<ArrowUpRight size={13}/></a>}
+        {slideItem?.repo && <a href={slideItem.repo.url} target="_blank" rel="noreferrer"><Github size={14}/>Source code</a>}
       </div>}
       <button className="explore-button" onClick={openDetails}>Explore full details <ArrowDownRight size={15}/></button>
     </aside>}

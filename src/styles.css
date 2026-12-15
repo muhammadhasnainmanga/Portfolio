@@ -1015,6 +1015,12 @@
 .convex-logo{position:relative;display:grid;place-items:center;flex-shrink:0;background:radial-gradient(circle at 35% 20%,#fff 25%,#f2f4ee 68%,#dfe5dc);border:1px solid #d8dfd4;border-radius:50%;box-shadow:inset 0 2px 3px #fff,inset 0 -3px 5px #c7d0c354,0 3px 6px #30453216}
 .convex-logo::after{content:"";position:absolute;inset:3px 5px 52%;border-radius:50%;background:linear-gradient(#fff8,#fff0);pointer-events:none}
 .reference-logo.convex-logo img{width:82%;height:82%;object-fit:contain;border-radius:50%}
+.recruiter-portfolio .reference-logo,.recruiter-portfolio .rank-badges .convex-logo,.recruiter-portfolio .reference-skill-mark,.recruiter-portfolio .coding-profile-links a>svg:first-child{transition:transform .38s cubic-bezier(.2,.72,.22,1),border-color .3s,box-shadow .3s}
+.recruiter-portfolio .reference-row:is(:hover,:focus-visible) .reference-logo,.recruiter-portfolio .rank-badges>a:is(:hover,:focus-visible) .convex-logo{transform:scale(1.045);border-color:#d0dbd0;box-shadow:0 0 0 5px #fff,0 5px 14px rgba(36,49,38,.09)}
+.recruiter-portfolio .reference-skill:hover .reference-skill-mark,.recruiter-portfolio .coding-profile-links a:is(:hover,:focus-visible)>svg:first-child{transform:scale(1.045)}
+@media(prefers-reduced-motion:reduce){
+ .recruiter-portfolio .reference-logo,.recruiter-portfolio .rank-badges .convex-logo,.recruiter-portfolio .reference-skill-mark,.recruiter-portfolio .coding-profile-links a>svg:first-child{transition:none!important;transform:none!important}
+}
 .experience-project{padding:0 0 28px;margin-bottom:26px;border-bottom:1px solid #e5e9e3}
 .experience-project:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
 .experience-heading{display:flex;align-items:center;gap:12px}
@@ -1115,6 +1121,25 @@
 .experience-showcase{padding:8px;background:#f4f6f1;border-color:#e0e5dc}
 .experience-showcase img{max-height:none;height:auto;width:100%;object-fit:contain;border-radius:6px}
 .experience-showcase:hover img{transform:none}
+
+/* Forest, ivory and champagne accents for the interactive board. */
+.board-discovery-hint{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;color:#294535;font-size:13px;font-weight:600;text-shadow:0 1px 8px #fff}
+.board-discovery-hint span{display:block;margin-top:6px;font-size:11px;font-weight:400;color:#53665b}
+.stage .piece-label{color:#294535;border:1px solid #d5dfd1;background:rgba(255,254,248,.96);box-shadow:0 4px 14px #193b2420;transition:background .25s,color .25s,opacity .25s,box-shadow .25s}
+.stage .piece-label:hover,.stage .piece-label.is-selected{background:#294d38;color:#fffdf5;border-color:#42694c;box-shadow:0 5px 20px #244c3830}
+.stage .piece-label.is-dimmed{opacity:.62}
+.preview-card.glass.has-item{background:rgba(255,254,249,.97);border:1px solid #dce2d5;border-radius:20px;box-shadow:0 18px 55px #183b2520,0 2px 6px #183b2508;backdrop-filter:blur(12px)}
+.preview-card.has-item h2{color:#203c2b;letter-spacing:-.035em;line-height:1.15}
+.preview-card.has-item .card-description{color:#485b4f;line-height:1.8}
+.preview-card .card-topline{color:#647c62}
+.board-project-links{display:flex;flex-wrap:wrap;gap:10px 18px;padding:16px 0;border-top:1px solid #e3e8dc;margin-top:14px}
+.board-project-links a{display:inline-flex;gap:6px;align-items:center;color:#315c40;font-size:12px;font-weight:600;text-decoration:none}
+.board-project-links a:hover{color:#142e1e;text-decoration:underline;text-underline-offset:4px}
+.preview-card-progress .card-page-dot{width:22px;height:24px;min-width:22px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;position:relative}
+.preview-card-progress .card-page-dot:after{content:'';position:absolute;left:3px;right:3px;top:10px;height:4px;border-radius:4px;background:#d7dfd1;transition:background .25s}
+.preview-card-progress .card-page-dot.is-active:after{background:#56764f}
+.preview-card button:focus-visible,.board-project-links a:focus-visible,.piece-label:focus-visible{outline:2px solid #66845b;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.stage .piece-label,.preview-card-progress .card-page-dot:after{transition:none}}
 .project-links-inline .project-website{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;min-height:38px;margin-top:0;padding:0;border:1px solid #d6dfd5;border-radius:50%;background:#fff;color:#183f2a;transition:background .2s ease,border-color .2s ease,transform .2s ease}
 .project-links-inline .project-github{color:#171c19}
 .project-links-inline .project-website>svg:first-child{display:block;width:18px;height:18px}
