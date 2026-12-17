@@ -3,10 +3,20 @@ import DetailView from './DetailView'
 import OverlayUI from './OverlayUI'
 import SnowfallOverlay from './SnowfallOverlay'
 import PortfolioView from './PortfolioView'
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { Component, lazy, Suspense, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from 'react'
 
 const ChessBoard = lazy(() => import('./ChessBoard'))
 const phoneScreen = window.matchMedia('(max-width: 599px), (pointer: coarse) and (orientation: landscape) and (max-height: 599px)')
+
+class BoardRenderBoundary extends Component<{ onFailure: () => void; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  componentDidCatch(error: Error, _info: ErrorInfo) {
+    console.error('3D portfolio could not start; switching to the 2D portfolio.', error)
+    this.props.onFailure()
+  }
+  render() { return this.state.failed ? null : this.props.children }
+}
 
 export default function App(){
   const [phone, setPhone] = useState(phoneScreen.matches)
@@ -18,7 +28,7 @@ export default function App(){
     phoneScreen.addEventListener('change', update)
     return () => phoneScreen.removeEventListener('change', update)
   }, [])
-  const [view,setView]=useState<'3d'|'portfolio'>(phoneScreen.matches ? 'portfolio' : '3d')
+  const [view,setView]=useState<'3d'|'portfolio'>('portfolio')
   const [transitioning,setTransitioning]=useState(false)
   const [entering,setEntering]=useState<'3d'|'portfolio'|null>(null)
   const transitionTimer=useRef<number|null>(null)
@@ -45,7 +55,7 @@ export default function App(){
       </nav>
     </header>
     {!phone && (view==='3d'||transitioning)&&<section className={`stage view-layer ${view==='3d'?'is-active':entering==='3d'?'is-entering':'is-leaving'}`} id="home" aria-label="Interactive 3D portfolio">
-      <Suspense fallback={null}><ChessBoard/></Suspense><SnowfallOverlay/><OverlayUI/>
+      <BoardRenderBoundary onFailure={() => switchView('portfolio')}><Suspense fallback={null}><ChessBoard/></Suspense></BoardRenderBoundary><SnowfallOverlay/><OverlayUI/>
     </section>}
     {(view==='portfolio'||transitioning)&&<div className={`portfolio-layer view-layer ${view==='portfolio'?'is-active':entering==='portfolio'?'is-entering':'is-leaving'}`}><PortfolioView/></div>}
     <DetailView backLabel={view==='3d'?'Back to board':'Back to portfolio'}/>

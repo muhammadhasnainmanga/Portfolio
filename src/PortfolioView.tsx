@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, Network, ChevronDown, Github, Globe, Cloud, type LucideIcon } from 'lucide-react'
+import { ArrowUpRight, Mail, Network, ChevronDown, Github, Globe, Cloud, ZoomIn, ZoomOut, X, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { showcases, socialLinks } from './data'
@@ -69,11 +69,16 @@ function Availability() {
 export default function PortfolioView() {
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const [hoveredDock, setHoveredDock] = useState<number | null>(null)
+  const [activeCertificate, setActiveCertificate] = useState<number | null>(null)
+  const [certificateZoom, setCertificateZoom] = useState(1)
+  const [certificateDrag, setCertificateDrag] = useState({ x: 0, y: 0 })
+  const touchStart = useRef<{ x: number; y: number; distance?: number } | null>(null)
   const portfolioRef = useRef<HTMLDivElement>(null)
   const projects = showcases.filter(item => item.sectionId === 'projects')
   const certificates = showcases.filter(item => item.sectionId === 'achievements' && item.image)
   const socials = ['GitHub', 'LinkedIn'].map(name => socialLinks.find(link => link.name === name)!)
   const toggleDetails = (id: string) => setExpandedId(current => current === id ? null : id)
+  const changeCertificateZoom = (amount: number) => setCertificateZoom(value => Math.min(4, Math.max(0.5, Math.round((value + amount) * 100) / 100)))
   const dockMotion = (index: number): CSSProperties => {
     const distance = hoveredDock === null ? 2 : Math.abs(index - hoveredDock)
     const scale = distance === 0 ? 1.3 : distance === 1 ? 1.12 : 1
@@ -106,6 +111,19 @@ export default function PortfolioView() {
     root.querySelectorAll('.reference-section, .reference-contact').forEach(section => observer.observe(section))
     return () => observer.disconnect()
   }, [])
+
+  useEffect(() => {
+    if (activeCertificate === null) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setActiveCertificate(null)
+      if (event.key === '+' || event.key === '=') changeCertificateZoom(0.25)
+      if (event.key === '-') changeCertificateZoom(-0.25)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => { document.body.style.overflow = previousOverflow; window.removeEventListener('keydown', onKeyDown) }
+  }, [activeCertificate])
 
   return <div className="magic-portfolio recruiter-portfolio" ref={portfolioRef}>
     <main className="reference-column">
@@ -175,7 +193,7 @@ export default function PortfolioView() {
         </div>
         <div className="achievement-category">
           <h3>Certificates</h3><p>Four HackerRank skill certifications, including SQL through advanced level.</p>
-          <div className="certificate-gallery">{certificates.map(item => <a href={item.image} key={item.id} target="_blank" rel="noreferrer" aria-label={`Open ${item.title} certificate`}><img src={item.image} alt={`${item.title} certificate awarded to Muhammad Hasnain Manga`} loading="lazy"/><strong>{item.title}<ArrowUpRight size={13}/></strong><small>{item.date}</small></a>)}</div>
+          <div className="certificate-gallery">{certificates.map((item, index) => <button className="certificate-gallery-card" type="button" key={item.id} onClick={() => { setActiveCertificate(index); setCertificateZoom(1); setCertificateDrag({ x: 0, y: 0 }) }} aria-label={`View ${item.title} certificate`}><img src={item.image} alt={`${item.title} certificate awarded to Muhammad Hasnain Manga`} loading="lazy"/><strong>{item.title}<ArrowUpRight size={13}/></strong><small>{item.date}</small></button>)}</div>
         </div>
       </section>
 
@@ -203,9 +221,14 @@ export default function PortfolioView() {
       </section>
       <div className="reference-bottom-space"/>
     </main>
-    {createPortal(<nav className="reference-dock connection-dock" aria-label="Contact and profiles" onPointerMove={trackDockPointer} onPointerLeave={() => setHoveredDock(null)}>
+    {activeCertificate === null && createPortal(<nav className="reference-dock connection-dock" aria-label="Contact and profiles" onPointerMove={trackDockPointer} onPointerLeave={() => setHoveredDock(null)}>
       <a data-dock-item="0" style={dockMotion(0)} data-tooltip="Email" href={emailUrl} aria-label="Email Muhammad Hasnain Manga"><Mail size={18}/></a>
       {socials.map((item, index) => <a data-dock-item={index + 1} style={dockMotion(index + 1)} data-tooltip={item.name} key={item.name} href={item.url} target="_blank" rel="noreferrer" aria-label={item.name}><SocialMark name={item.name}/></a>)}
     </nav>, document.body)}
+    {activeCertificate !== null && certificates[activeCertificate] && createPortal(<div className="certificate-lightbox" role="dialog" aria-modal="true" aria-label={`${certificates[activeCertificate].title} certificate`} onClick={() => setActiveCertificate(null)} onTouchStart={event => { const t = event.touches; touchStart.current = t.length > 1 ? { x: 0, y: 0, distance: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY) } : { x: t[0].clientX, y: t[0].clientY } }} onTouchMove={event => { if (event.touches.length > 1 && touchStart.current?.distance) { const t = event.touches; const distance = Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); setCertificateZoom(Math.min(4, Math.max(0.5, distance / touchStart.current.distance))) } }} onTouchEnd={event => { if (event.changedTouches.length && touchStart.current && !touchStart.current.distance && event.changedTouches[0].clientY - touchStart.current.y > 95 && certificateZoom <= 1.05) setActiveCertificate(null); touchStart.current = null }}>
+      <div className="certificate-viewer-toolbar" onClick={event => event.stopPropagation()}><div className="certificate-viewer-controls"><button type="button" className="viewer-fit" onClick={() => { setCertificateZoom(1); setCertificateDrag({ x: 0, y: 0 }) }}>Fit</button><button type="button" aria-label="Zoom out" onClick={() => changeCertificateZoom(-0.25)}><ZoomOut size={18}/></button><span className="viewer-zoom-value" aria-live="polite">{Math.round(certificateZoom * 100)}%</span><button type="button" aria-label="Zoom in" onClick={() => changeCertificateZoom(0.25)}><ZoomIn size={18}/></button><button type="button" className="viewer-close" aria-label="Close certificate" onClick={() => setActiveCertificate(null)}><X size={21}/></button></div></div>
+      <div className="certificate-viewer-stage" onClick={event => event.stopPropagation()} onWheel={event => { if (event.deltaY < 0) changeCertificateZoom(0.12); else changeCertificateZoom(-0.12) }} onDoubleClick={() => setCertificateZoom(value => value === 1 ? 2 : 1)}><img className="certificate-viewer-image" src={certificates[activeCertificate].image} alt={`${certificates[activeCertificate].title} certificate`} draggable={false} style={{ transform: `translate(${certificateDrag.x}px, ${certificateDrag.y}px) scale(${certificateZoom})` }} onPointerDown={event => { if (certificateZoom > 1) { event.currentTarget.setPointerCapture(event.pointerId); event.currentTarget.dataset.dragX = String(event.clientX); event.currentTarget.dataset.dragY = String(event.clientY) } }} onPointerMove={event => { const el = event.currentTarget; if (event.buttons === 1 && certificateZoom > 1 && el.dataset.dragX) { const dx = event.clientX - Number(el.dataset.dragX); const dy = event.clientY - Number(el.dataset.dragY); setCertificateDrag(value => ({ x: value.x + dx, y: value.y + dy })); el.dataset.dragX = String(event.clientX); el.dataset.dragY = String(event.clientY) } }} onPointerUp={event => { delete event.currentTarget.dataset.dragX; delete event.currentTarget.dataset.dragY }}/></div>
+      <div className="certificate-viewer-caption" onClick={event => event.stopPropagation()}>{certificates[activeCertificate].title}<span>·</span>{certificates[activeCertificate].date}</div>
+    </div>, document.body)}
   </div>
 }

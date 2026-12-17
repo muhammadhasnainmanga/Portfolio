@@ -1058,8 +1058,9 @@
 .rank-badges strong{font-size:11px;text-align:center}
 .badge-stars{font-size:13px;letter-spacing:2px;color:#a27932}
 .certificate-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.certificate-gallery>a{display:flex;flex-direction:column;gap:6px;min-width:0;padding:9px 9px 12px;border:1px solid #e1e6de;border-radius:11px;background:#fff;transition:box-shadow .25s,border-color .25s}
-.certificate-gallery>a:hover{border-color:#a5baa0;box-shadow:0 5px 18px #3047320e}
+.certificate-gallery-card{display:flex;flex-direction:column;gap:6px;min-width:0;padding:9px 9px 12px;border:1px solid #e1e6de;border-radius:11px;background:#fff;color:inherit;text-align:left;cursor:zoom-in;transition:box-shadow .25s,border-color .25s,transform .25s}
+.certificate-gallery-card:hover{border-color:#a5baa0;box-shadow:0 5px 18px #3047320e;transform:translateY(-2px)}
+.certificate-gallery-card:focus-visible{outline:2px solid #77977a;outline-offset:3px}
 .certificate-gallery img{width:100%;height:auto;aspect-ratio:1.42;object-fit:contain;background:#fafbf8}
 .certificate-gallery strong{display:flex;align-items:center;justify-content:space-between;font-size:12px;gap:5px}
 .certificate-gallery small{font-size:10px;color:#687567}
@@ -1093,6 +1094,23 @@
  .reference-contact .profile-email{font-size:12px}
 }
 @media(max-width:350px){.certificate-gallery{grid-template-columns:1fr}}
+
+.certificate-lightbox{position:fixed;inset:0;z-index:10000;display:grid;grid-template-rows:auto 1fr auto;padding:10px 12px 17px;background:rgba(0,0,0,.94);color:#f6f6f6;animation:certificate-viewer-in .2s ease-out both;overscroll-behavior:contain;touch-action:pan-y}
+.certificate-viewer-toolbar{display:flex;align-items:center;justify-content:flex-end;min-height:46px;gap:12px}
+.certificate-viewer-controls{display:flex;align-items:center;gap:8px}
+.certificate-viewer-controls button{display:grid;place-items:center;min-width:42px;height:42px;padding:0 12px;border:1px solid #ffffff18;border-radius:999px;background:#ffffff16;color:#fff;cursor:pointer;transition:background .18s,transform .18s}
+.certificate-viewer-controls button:hover{background:#ffffff2c;transform:scale(1.04)}
+.certificate-viewer-controls .viewer-fit{display:block;font-size:13px}
+.viewer-zoom-value{min-width:46px;text-align:center;font-size:13px;font-variant-numeric:tabular-nums;color:#eee}
+.certificate-viewer-controls .viewer-close{margin-left:2px}
+.certificate-viewer-stage{display:grid;place-items:center;min-height:0;overflow:hidden;touch-action:none}
+.certificate-viewer-image{max-width:min(92vw,1500px);max-height:calc(100vh - 120px);object-fit:contain;border-radius:9px;background:#fff;box-shadow:0 20px 70px #0009;user-select:none;touch-action:none;transition:transform .16s ease-out;cursor:grab}
+.certificate-viewer-image:active{cursor:grabbing}
+.certificate-viewer-caption{display:flex;align-items:center;justify-content:center;gap:9px;padding-top:10px;color:#eee;font-size:13px}
+.certificate-viewer-caption span{color:#888}
+@keyframes certificate-viewer-in{from{opacity:0}to{opacity:1}}
+@media(max-width:600px){.certificate-lightbox{padding:8px 8px 14px}.certificate-viewer-toolbar{min-height:42px}.certificate-viewer-controls{gap:5px}.certificate-viewer-controls button{min-width:37px;height:37px;padding:0 9px}.certificate-viewer-image{max-width:96vw;max-height:calc(100dvh - 118px);border-radius:7px}.certificate-viewer-caption{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.certificate-lightbox{animation:none}.certificate-viewer-controls button,.certificate-viewer-image{transition:none}}
 @media(prefers-reduced-motion:reduce){
  .recruiter-portfolio .portrait-orbit,.recruiter-portfolio .portrait-orbit-sage{animation:none!important}
 }
