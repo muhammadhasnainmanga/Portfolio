@@ -5,13 +5,11 @@ import { usePortfolioStore } from './usePortfolioStore'
 
 type CardSlide = { id: string; detailId: string; title: string; description: string }
 
-export default function OverlayUI() {
+export default function OverlayUI({ openPortfolio }: { openPortfolio: (section: string) => void }) {
   const activeId = usePortfolioStore(s => s.activeId)
   const selected = usePortfolioStore(s => s.selectedPiece)
   const muted = usePortfolioStore(s => s.muted)
   const toggle = usePortfolioStore(s => s.toggleMute)
-  const detail = usePortfolioStore(s => s.setDetail)
-  const focusShowcase = usePortfolioStore(s => s.focusShowcase)
   const selectPiece = usePortfolioStore(s => s.selectPiece)
   const clearSelection = usePortfolioStore(s => s.clearSelection)
   const [slideIndex, setSlideIndex] = useState(0)
@@ -26,6 +24,7 @@ export default function OverlayUI() {
     ? activeItem.previewItems.map((item, index) => ({ id: `skills-${index}`, detailId: activeItem.id, ...item }))
     : sectionItems.map(item => ({ id: item.id, detailId: item.id, title: item.title, description: item.description }))
 
+
   useEffect(() => {
     const selectedIndex = slides.findIndex(slide => slide.detailId === activeId)
     setSlideIndex(Math.max(0, selectedIndex))
@@ -37,8 +36,12 @@ export default function OverlayUI() {
     setSlideIndex(index => (index + direction + slides.length) % slides.length)
   }
   const openDetails = () => {
-    if (slide && slide.detailId !== activeId) focusShowcase(slide.detailId)
-    detail(true)
+    const item = showcases.find(entry => entry.id === slide?.detailId)
+    if (!item) return
+    const section = item.sectionId === 'about'
+      ? item.id === 'education' ? 'education' : item.id === 'about' ? 'about' : 'interests'
+      : item.sectionId
+    openPortfolio(section)
   }
 
   return <>
@@ -73,7 +76,7 @@ export default function OverlayUI() {
         {slideItem?.link && <a href={slideItem.link.url} target="_blank" rel="noreferrer"><Globe size={14}/>Live website<ArrowUpRight size={13}/></a>}
         {slideItem?.repo && <a href={slideItem.repo.url} target="_blank" rel="noreferrer"><Github size={14}/>Source code</a>}
       </div>}
-      <button className="explore-button" onClick={openDetails}>Explore full details <ArrowDownRight size={15}/></button>
+      <button className="explore-button" onClick={openDetails}>View in portfolio <ArrowDownRight size={15}/></button>
     </aside>}
   </>
 }

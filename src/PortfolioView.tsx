@@ -18,17 +18,17 @@ import { siCloudinary, siRaspberrypi, siJavascript, siNodedotjs, siExpress, siPy
 type SimpleMark = { hex: string; path: string }
 type Skill = { name: string; icon?: SimpleMark; fallback?: LucideIcon; color?: string }
 const skillPills: Skill[] = [
+  { name: 'JavaScript', icon: siJavascript }, { name: 'Python', icon: siPython }, { name: 'C++', icon: siCplusplus },
   { name: 'Node.js', icon: siNodedotjs }, { name: 'Express.js', icon: siExpress },
-  { name: 'Python / FastAPI', icon: siPython }, { name: 'REST APIs', fallback: Network, color: '#4e7e86' },
-  { name: 'PostgreSQL / MySQL', icon: siPostgresql }, { name: 'Azure', fallback: Cloud, color: '#1687cf' },
-  { name: 'React', icon: siReact }, { name: 'JavaScript', icon: siJavascript },
-  { name: 'JWT & Auth', icon: siJsonwebtokens }, { name: 'Cloudflare & R2', icon: siCloudflare },
-  { name: 'Cloudinary', icon: siCloudinary }, { name: 'Selenium', icon: siSelenium },
-  { name: 'Git', icon: siGit }, { name: 'C++', icon: siCplusplus },
+  { name: 'FastAPI', icon: siPython }, { name: 'REST APIs', fallback: Network, color: '#4e7e86' },
+  { name: 'React', icon: siReact },
+  { name: 'PostgreSQL', icon: siPostgresql }, { name: 'MySQL', icon: siPostgresql },
+  { name: 'Azure', fallback: Cloud, color: '#1687cf' }, { name: 'Cloudflare', icon: siCloudflare }, { name: 'R2 Storage', icon: siCloudflare },
+  { name: 'Git', icon: siGit }, { name: 'Selenium', icon: siSelenium },
+  { name: 'Cloudinary', icon: siCloudinary }, { name: 'JWT & Authentication', icon: siJsonwebtokens },
 ]
 const email = 'muhammadhasnainmanga@gmail.com'
 const emailUrl = `mailto:${email}`
-const foundations = 'Data Structures & Algorithms, C++, Object-Oriented Programming, DBMS, SQL, Theory of Automata, and Discrete Mathematics.'
 const projectMedia = [
   { logo: pastPaperLogo, screenshot: pastPaperShot },
   { logo: barberLogo, screenshot: barberShot },
@@ -131,7 +131,7 @@ export default function PortfolioView() {
         <div className="reference-hero-copy">
           <Availability/>
           <h1>Muhammad Hasnain Manga</h1>
-          <p>Backend &amp; Full-Stack Developer building REST APIs, relational databases, and automated data pipelines.</p>
+          <p>Backend &amp; Full-Stack Developer</p>
           <a className="profile-email" href={emailUrl}>{email}<ArrowUpRight size={14}/></a>
         </div>
         <div className="portrait-orbit-stage">
@@ -143,13 +143,12 @@ export default function PortfolioView() {
 
       <section className="reference-section" id="about">
         <h2>About</h2>
-        <p>I build full-stack web apps, automation workflows, and cloud-connected systems that solve practical problems. I work with Node.js, REST APIs, Python and FastAPI, PostgreSQL and MySQL, and Azure—from building the backend to getting the product online.</p>
+        <p>I'm a Full-Stack Developer focused on building practical software products, from backend architecture and database design to frontend development and deployment. My experience includes developing web applications, automating large document-processing workflows, and integrating cloud services with connected hardware. I have worked primarily with Node.js, REST APIs, MySQL, Cloud Storage, Cloudfare, and Azure.</p>
       </section>
 
       <section className="reference-section" id="skills">
         <h2>Skills</h2>
         <div className="reference-skill-pills">{skillPills.map(skill => <span className="reference-skill" key={skill.name}><SkillMark skill={skill}/>{skill.name}</span>)}</div>
-        <p className="fundamentals-copy"><strong>CS fundamentals</strong> — {foundations}</p>
       </section>
 
       <section className="reference-section experience-section" id="projects">
@@ -180,10 +179,10 @@ export default function PortfolioView() {
         <div className="achievement-category">
           <h3>Problem solving</h3>
           <div className="problem-solving-row">
-            <p className="solved-count"><strong>500+</strong> problems solved</p>
-            <p className="solved-context">Data structures, algorithms, and regular practice across programming platforms.</p>
+            <p className="solved-count"><strong>500+</strong></p>
+            <p className="solved-context">Solved 500+ programming problems across competitive programming and coding platforms, building practical experience in data structures, algorithms, problem-solving, and optimization.</p>
             <nav className="coding-profile-links" aria-label="Programming profiles">
-              {['LeetCode', 'Codeforces', 'HackerRank'].map(name => <a key={name} href={socialLinks.find(link => link.name === name)?.url} target="_blank" rel="noreferrer" aria-label={`View my ${name} profile`}><SocialMark name={name}/><span>{name}</span><ArrowUpRight size={12}/></a>)}
+              {['LeetCode', 'Codeforces', 'HackerRank'].map(name => <a key={name} href={socialLinks.find(link => link.name === name)?.url} target="_blank" rel="noreferrer" aria-label={`View my ${name} profile`}><span>{name}</span><ArrowUpRight size={12}/></a>)}
             </nav>
           </div>
         </div>

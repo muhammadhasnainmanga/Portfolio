@@ -57,7 +57,7 @@ export const socialLinks = [
 export const showcases: Showcase[] = [
   {
     id: 'pastpaper', sectionId: 'projects', category: 'Full-stack product', title: 'Past Paper',
-    description: 'A full-stack exam portal with quizzes, textbooks, and 200+ reconstructed Sindh Board past papers. I built a Python OCR-to-PDF pipeline with Gemini API and Codex to rebuild and upload 200+ papers in 24 hours.',
+    description: 'A full-stack exam portal with quizzes, textbooks, and 200+ reconstructed Sindh Board past papers. I built a Python OCR-to-PDF pipeline with Gemini API and Codex to rebuild and upload 200+ papers pdfs in 24 hours.',
     tags: ['Python', 'Gemini API', 'OCR to PDF', 'Cloudflare'], icon: '▤', square: [2, 3],
     detail: 'I built a study hub for Sindh Board students that brings searchable past papers, digital textbooks and interactive quizzes together. I also built a Python OCR-to-PDF workflow using Gemini API and Codex to turn degraded scans into clean, searchable files, then batch-processed and uploaded more than 200 papers in a day.',
     media: [{ src: pastPaperPreview, kind: 'screenshot', alt: 'Screenshot of the PastPaper study portal' }],
@@ -71,7 +71,7 @@ export const showcases: Showcase[] = [
   },
   {
     id: 'barber', sectionId: 'projects', category: 'Full-stack platform', title: 'Barber Appointment Platform',
-    description: 'Customers can check live slots, book an appointment or cancel it later. The shop manages schedules, services and gallery media in its admin dashboard.',
+    description: 'Customers can check live slots, book an appointment or cancel it later. The barber manages schedules and bookings in its admin dashboard, with the flexibility to dynamically update website content and manage details independently.',
     tags: ['Express 5', 'PostgreSQL', 'JWT', 'Cloudflare + Azure'], icon: '✂', square: [4, 0],
     detail: 'I built a full-stack barbershop platform with live slot lookup, appointment booking and cancellation, plus a secure admin CMS for schedules, services, bookings and gallery media. It pairs a modular Express 5 API with PostgreSQL on Neon and a lightweight HTML, CSS and JavaScript frontend.',
     media: [{ src: barberPreview, kind: 'screenshot', alt: 'Screenshot of the barber appointment platform' }],
@@ -99,15 +99,15 @@ export const showcases: Showcase[] = [
   },
   {
     id: 'skills', sectionId: 'skills', category: 'What I work with', title: 'A practical web toolkit',
-    description: 'My day-to-day tools cover the interface, APIs, databases and deployment.',
+    description: 'JavaScript, Python and C++ support my work across APIs, interfaces, databases and deployment.',
     previewItems: [
-      { title: 'Frontend', description: 'I build responsive interfaces with React, JavaScript, HTML and CSS. I focus on clear layouts and useful interactions.' },
-      { title: 'Backend', description: 'I build APIs and server side features with Node.js, Express and Python. I’m comfortable connecting them to real product flows.' },
-      { title: 'Data & deployment', description: 'I work with PostgreSQL and MySQL, then deploy apps with Azure or Cloudflare. I also use Git and Selenium in my workflow.' },
+      { title: 'Languages & backend', description: 'JavaScript, Python and C++. I build REST APIs with Node.js, Express and FastAPI.' },
+      { title: 'Frontend & databases', description: 'I build interfaces with React and work with PostgreSQL and MySQL.' },
+      { title: 'Deployment & tools', description: 'Azure, Cloudflare, Cloudflare R2, Git, Selenium, Cloudinary and JWT authentication.' },
     ],
-    tags: ['Node.js', 'React', 'Express.js', 'Python'], icon: '⌘', square: [2, 3],
-    detail: 'My day-to-day toolkit includes Node.js, React, Express.js, Python, FastAPI, JavaScript, PostgreSQL, MySQL, REST APIs, JWT and authentication, Microsoft Azure, Cloudflare, Selenium, Git, HTML5, CSS3 and C++.',
-    highlights: ['Build interfaces with React, JavaScript, HTML5 and CSS3.', 'Create backend services and REST APIs with Node.js, Express.js, Python and FastAPI.', 'Work with PostgreSQL and MySQL, authentication, cloud deployment and automation.'],
+    tags: ['JavaScript', 'Python', 'C++', 'Node.js'], icon: '⌘', square: [2, 3],
+    detail: 'I use JavaScript, Python and C++ across backend and full-stack work. My toolkit covers Node.js, Express, FastAPI, REST APIs, React, PostgreSQL, MySQL, Azure, Cloudflare, Cloudflare R2, Git, Selenium, Cloudinary and JWT authentication.',
+    highlights: ['Languages: JavaScript, Python, C++.', 'Backend: Node.js, Express.js, FastAPI and REST APIs. Frontend: React. Databases: PostgreSQL and MySQL.', 'Cloud and deployment: Azure, Cloudflare and Cloudflare R2. Tools: Git, Selenium, Cloudinary and JWT authentication.'],
   },
   {
     id: 'chess', sectionId: 'about', category: 'Away from the keyboard', title: 'Chess', description: 'I enjoy the patience and pattern-spotting of chess, and have reached 1200+ ELO. I like thinking a few moves ahead and learning from each game.', tags: ['1200+ ELO', 'Strategy'], icon: '♘', square: [-3, 0],
@@ -128,6 +128,13 @@ export const showcases: Showcase[] = [
   {
     id: 'video-editing', sectionId: 'about', category: 'Creative work', title: 'Video editing & storytelling', description: 'I have edited more than 30 videos, from raw footage to final export. Together, the work has reached over 1M views.', tags: ['30+ videos', '1M+ views', 'Editing end to end'], icon: '▶', square: [1, -2],
     detail: 'I have worked as a freelance video editor, taking more than 30 videos from raw footage through the final export. Across that work, the videos have reached more than 1 million views. The work also gave me practical experience with editing, packaging and audience attention.', highlights: ['Edited 30+ videos end to end.', 'The videos have reached 1M+ views.', 'Learned to think about editing, packaging and audience together.'],
+  },
+  {
+    id: 'problem-solving', sectionId: 'achievements', category: 'Problem solving', title: '500+ problems solved',
+    description: 'Solved 500+ programming problems across competitive programming and coding platforms, building practical experience in data structures, algorithms, problem-solving, and optimization.',
+    tags: [], icon: '⌘', square: [0, 3],
+    detail: 'I have solved more than 500 problems across LeetCode, Codeforces and HackerRank. I use this practice to work through data structures, algorithms, edge cases and optimization.',
+    highlights: ['500+ programming problems solved.', 'Practice across LeetCode, Codeforces and HackerRank.'],
   },
   {
     id: 'cert-problem-solving', sectionId: 'achievements', category: 'HackerRank certificate', title: 'Problem Solving (Basic)', description: 'Issued by HackerRank in August 2025. It recognizes foundational problem-solving skills.', tags: ['HackerRank', 'Problem solving', 'Basic'], icon: '✦', square: [0, 3], image: problemSolvingBasic, date: '02 Aug 2025',
@@ -175,6 +182,6 @@ export const sectionItems = (sectionId: SectionId) => showcases.filter((item) =>
 export const previewCardIds: Record<SectionId, string[]> = {
   projects: ['pastpaper', 'barber', 'safekitchen'],
   skills: ['skills'],
-  achievements: ['cert-sql-advanced', 'cert-problem-solving'],
+  achievements: ['problem-solving', 'cert-sql-advanced', 'cert-problem-solving'],
   about: ['about', 'education', 'video-editing', 'chess', 'competitive-programming', 'electronics'],
 }

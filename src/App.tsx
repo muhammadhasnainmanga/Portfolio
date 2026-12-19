@@ -1,5 +1,4 @@
 import { Ban } from 'lucide-react'
-import DetailView from './DetailView'
 import OverlayUI from './OverlayUI'
 import SnowfallOverlay from './SnowfallOverlay'
 import PortfolioView from './PortfolioView'
@@ -33,6 +32,7 @@ export default function App(){
   const [entering,setEntering]=useState<'3d'|'portfolio'|null>(null)
   const transitionTimer=useRef<number|null>(null)
   const animationFrame=useRef<number|null>(null)
+  const [portfolioTarget,setPortfolioTarget]=useState<string|null>(null)
   const switchView=(next:'3d'|'portfolio')=>{
     if(next===view)return
     if(transitionTimer.current!==null)window.clearTimeout(transitionTimer.current)
@@ -47,6 +47,16 @@ export default function App(){
     if(transitionTimer.current!==null)window.clearTimeout(transitionTimer.current)
     if(animationFrame.current!==null)window.cancelAnimationFrame(animationFrame.current)
   },[])
+  useEffect(()=>{
+    if(view!=='portfolio'||!portfolioTarget)return
+    const frame=window.requestAnimationFrame(()=>{
+      const layer=document.querySelector<HTMLElement>('.portfolio-layer')
+      const section=layer?.querySelector<HTMLElement>(`#${portfolioTarget}`)
+      if(layer&&section){const top=section.getBoundingClientRect().top-layer.getBoundingClientRect().top+layer.scrollTop-94;layer.scrollTo({top,behavior:'smooth'});setPortfolioTarget(null)}
+    })
+    return()=>window.cancelAnimationFrame(frame)
+  },[view,portfolioTarget])
+  const openPortfolio=(section:string)=>{setPortfolioTarget(section);switchView('portfolio')}
   return <main className={`app-shell ${view==='portfolio'?'portfolio-shell':''}`}>
     <header className="topbar glass view-topbar">
       <nav className="view-switch" aria-label="Portfolio view">
@@ -55,9 +65,8 @@ export default function App(){
       </nav>
     </header>
     {!phone && (view==='3d'||transitioning)&&<section className={`stage view-layer ${view==='3d'?'is-active':entering==='3d'?'is-entering':'is-leaving'}`} id="home" aria-label="Interactive 3D portfolio">
-      <BoardRenderBoundary onFailure={() => switchView('portfolio')}><Suspense fallback={null}><ChessBoard/></Suspense></BoardRenderBoundary><SnowfallOverlay/><OverlayUI/>
+      <BoardRenderBoundary onFailure={() => switchView('portfolio')}><Suspense fallback={null}><ChessBoard/></Suspense></BoardRenderBoundary><SnowfallOverlay/><OverlayUI openPortfolio={openPortfolio}/>
     </section>}
     {(view==='portfolio'||transitioning)&&<div className={`portfolio-layer view-layer ${view==='portfolio'?'is-active':entering==='portfolio'?'is-entering':'is-leaving'}`}><PortfolioView/></div>}
-    <DetailView backLabel={view==='3d'?'Back to board':'Back to portfolio'}/>
   </main>
 }
