@@ -2,6 +2,7 @@ import { Ban } from 'lucide-react'
 import OverlayUI from './OverlayUI'
 import SnowfallOverlay from './SnowfallOverlay'
 import PortfolioView from './PortfolioView'
+import Lenis from 'lenis'
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from 'react'
 
 const ChessBoard = lazy(() => import('./ChessBoard'))
@@ -33,6 +34,8 @@ export default function App(){
   const transitionTimer=useRef<number|null>(null)
   const animationFrame=useRef<number|null>(null)
   const [portfolioTarget,setPortfolioTarget]=useState<string|null>(null)
+  const portfolioLayer=useRef<HTMLDivElement>(null)
+  const lenis=useRef<Lenis|null>(null)
   const switchView=(next:'3d'|'portfolio')=>{
     if(next===view)return
     if(transitionTimer.current!==null)window.clearTimeout(transitionTimer.current)
@@ -48,11 +51,24 @@ export default function App(){
     if(animationFrame.current!==null)window.cancelAnimationFrame(animationFrame.current)
   },[])
   useEffect(()=>{
+    if(view!=='portfolio'||!portfolioLayer.current)return
+    const wrapper=portfolioLayer.current
+    const content=wrapper.firstElementChild
+    if(!(content instanceof HTMLElement))return
+    const instance=new Lenis({wrapper,content,duration:.5,smoothWheel:true,autoRaf:true})
+    lenis.current=instance
+    return()=>{instance.destroy();if(lenis.current===instance)lenis.current=null}
+  },[view])
+  useEffect(()=>{
     if(view!=='portfolio'||!portfolioTarget)return
     const frame=window.requestAnimationFrame(()=>{
       const layer=document.querySelector<HTMLElement>('.portfolio-layer')
       const section=layer?.querySelector<HTMLElement>(`#${portfolioTarget}`)
-      if(layer&&section){const top=section.getBoundingClientRect().top-layer.getBoundingClientRect().top+layer.scrollTop-94;layer.scrollTo({top,behavior:'smooth'});setPortfolioTarget(null)}
+      if(layer&&section){
+        if(lenis.current)lenis.current.scrollTo(section,{offset:-94,duration:.5})
+        else{const top=section.getBoundingClientRect().top-layer.getBoundingClientRect().top+layer.scrollTop-94;layer.scrollTo({top,behavior:'smooth'})}
+        setPortfolioTarget(null)
+      }
     })
     return()=>window.cancelAnimationFrame(frame)
   },[view,portfolioTarget])
@@ -67,6 +83,6 @@ export default function App(){
     {!phone && (view==='3d'||transitioning)&&<section className={`stage view-layer ${view==='3d'?'is-active':entering==='3d'?'is-entering':'is-leaving'}`} id="home" aria-label="Interactive 3D portfolio">
       <BoardRenderBoundary onFailure={() => switchView('portfolio')}><Suspense fallback={null}><ChessBoard/></Suspense></BoardRenderBoundary><SnowfallOverlay/><OverlayUI openPortfolio={openPortfolio}/>
     </section>}
-    {(view==='portfolio'||transitioning)&&<div className={`portfolio-layer view-layer ${view==='portfolio'?'is-active':entering==='portfolio'?'is-entering':'is-leaving'}`}><PortfolioView/></div>}
+    {(view==='portfolio'||transitioning)&&<div ref={portfolioLayer} className={`portfolio-layer view-layer ${view==='portfolio'?'is-active':entering==='portfolio'?'is-entering':'is-leaving'}`}><PortfolioView/></div>}
   </main>
 }
