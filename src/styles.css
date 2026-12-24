@@ -1235,3 +1235,12 @@
 @media(max-width:700px){.project-links-inline{align-self:center}.project-detail-copy{padding-left:14px;margin-top:18px}.project-detail-overview{font-size:13px;line-height:1.8}.project-links-inline .project-website{width:36px;height:36px;min-height:36px}}
 @media(prefers-reduced-motion:reduce){.project-links-inline .project-website{transition:none}.project-links-inline .project-website:hover{transform:none}}
 @media(max-width:599px){.experience-showcase{padding:5px}.coding-profile-links{gap:6px}.coding-profile-links a{padding:7px 8px;min-height:36px}}
+
+/* Résumé access stays close to the introduction and the board controls. */
+.hero-contact-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 15px;margin-top:15px}
+.hero-contact-actions .profile-email{margin-top:0}
+.resume-link,.board-resume-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#345641;border:1px solid #d5dfd1;background:#f5f8f1;border-radius:999px;font-size:12px;font-weight:600;padding:7px 11px;transition:background .2s,color .2s,transform .2s}
+.resume-link:hover,.board-resume-link:hover{background:#e5eee1;color:#203c2b;transform:translateY(-1px)}
+.board-resume-link{position:absolute;z-index:21;top:23px;right:79px;height:36px;background:rgba(250,251,248,.94);box-shadow:0 5px 16px #193b2418}
+.is-dark .resume-link{background:#26362b;border-color:#435648;color:#d5e9d8}
+@media(max-width:700px){.hero-contact-actions{gap:10px}.board-resume-link{right:65px;top:17px}}

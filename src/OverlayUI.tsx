@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowDownRight, ArrowUpRight, Github, Globe, AudioLines, ChevronLeft, ChevronRight, VolumeX, X } from 'lucide-react'
+import { ArrowDownRight, ArrowUpRight, FileText, Github, Globe, AudioLines, ChevronLeft, ChevronRight, VolumeX, X } from 'lucide-react'
 import { showcases, previewCardIds, portfolioSections } from './data'
 import { usePortfolioStore } from './usePortfolioStore'
 
@@ -56,6 +56,7 @@ export default function OverlayUI({ openPortfolio }: { openPortfolio: (section: 
         </div>
       </div>
     ))}
+    <a className="board-resume-link" href="/resume.pdf" target="_blank" rel="noreferrer"><FileText size={16}/> Résumé <ArrowUpRight size={13}/></a>
     <button className="sound-button sound-control" onClick={toggle} aria-label={muted ? 'Turn nature sounds on' : 'Mute nature sounds'} title={muted ? 'Turn nature sounds on' : 'Mute nature sounds'}>
       {muted ? <VolumeX size={16}/> : <AudioLines size={16}/>}
     </button>

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, Network, ChevronDown, Github, Globe, Cloud, ZoomIn, ZoomOut, X, type LucideIcon } from 'lucide-react'
+import { ArrowUpRight, FileText, Mail, Network, ChevronDown, Github, Globe, Cloud, ZoomIn, ZoomOut, X, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { showcases, socialLinks } from './data'
@@ -132,7 +132,10 @@ export default function PortfolioView() {
           <Availability/>
           <h1>Muhammad Hasnain Manga</h1>
           <p>Backend &amp; Full-Stack Developer</p>
-          <a className="profile-email" href={emailUrl}>{email}<ArrowUpRight size={14}/></a>
+          <div className="hero-contact-actions">
+            <a className="profile-email" href={emailUrl}>{email}<ArrowUpRight size={14}/></a>
+            <a className="resume-link" href="/resume.pdf" target="_blank" rel="noreferrer"><FileText size={15}/> View résumé <ArrowUpRight size={13}/></a>
+          </div>
         </div>
         <div className="portrait-orbit-stage">
           <i className="portrait-orbit portrait-orbit-gold"/><i className="portrait-orbit portrait-orbit-sage"/>
