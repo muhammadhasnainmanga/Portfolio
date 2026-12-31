@@ -3,6 +3,7 @@ import OverlayUI from './OverlayUI'
 import SnowfallOverlay from './SnowfallOverlay'
 import PortfolioView from './PortfolioView'
 import Lenis from 'lenis'
+import { installPortfolioTracking } from './analytics'
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from 'react'
 
 const ChessBoard = lazy(() => import('./ChessBoard'))
@@ -19,6 +20,7 @@ class BoardRenderBoundary extends Component<{ onFailure: () => void; children: R
 }
 
 export default function App(){
+  useEffect(() => installPortfolioTracking(), [])
   const [phone, setPhone] = useState(phoneScreen.matches)
   useEffect(() => {
     const update = () => {

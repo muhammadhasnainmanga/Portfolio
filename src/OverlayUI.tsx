@@ -70,14 +70,14 @@ export default function OverlayUI({ openPortfolio }: { openPortfolio: (section: 
       <p key={`${slide.id}-description`} className="card-description">{slide.description}</p>
       {slides.length > 1 && <div className="preview-card-pagination" aria-label="Browse portfolio items">
         <button onClick={() => moveSlide(-1)} aria-label="Previous item"><ChevronLeft size={15}/></button>
-        <div className="preview-card-progress">{slides.map((entry, index) => <button key={entry.id} className={`card-page-dot ${index === slideIndex ? 'is-active' : ''}`} onClick={() => setSlideIndex(index)} aria-label={`Show ${entry.title}`} aria-pressed={index === slideIndex}/>)}</div>
+        <div className="preview-card-progress">{slides.map((entry, index) => <button key={entry.id} className={`card-page-dot ${index === slideIndex ? 'is-active' : ''}`} data-tracker-project={selected === 'projects' ? entry.id : undefined} onClick={() => setSlideIndex(index)} aria-label={`Show ${entry.title}`} aria-pressed={index === slideIndex}/>)}</div>
         <button onClick={() => moveSlide(1)} aria-label="Next item"><ChevronRight size={15}/></button>
       </div>}
       {selected === 'projects' && <div className="board-project-links">
-        {slideItem?.link && <a href={slideItem.link.url} target="_blank" rel="noreferrer"><Globe size={14}/>Live website<ArrowUpRight size={13}/></a>}
-        {slideItem?.repo && <a href={slideItem.repo.url} target="_blank" rel="noreferrer"><Github size={14}/>Source code</a>}
+        {slideItem?.link && <a href={slideItem.link.url} data-tracker-project={slideItem.id} target="_blank" rel="noreferrer"><Globe size={14}/>Live website<ArrowUpRight size={13}/></a>}
+        {slideItem?.repo && <a href={slideItem.repo.url} data-tracker-project={slideItem.id} target="_blank" rel="noreferrer"><Github size={14}/>Source code</a>}
       </div>}
-      <button className="explore-button" onClick={openDetails}>View in portfolio <ArrowDownRight size={15}/></button>
+      <button className="explore-button" data-tracker-project={selected === 'projects' ? slideItem?.id : undefined} onClick={openDetails}>View in portfolio <ArrowDownRight size={15}/></button>
     </aside>}
   </>
 }

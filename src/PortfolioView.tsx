@@ -158,20 +158,20 @@ export default function PortfolioView() {
         <h2>Project Experience</h2>
         {projects.map((item, index) => <article className="experience-project" key={item.id}>
           <div className="experience-heading">
-            <button className="reference-row" onClick={() => toggleDetails(item.id)} aria-expanded={expandedId === item.id} aria-controls={`project-detail-${item.id}`}>
+            <button className="reference-row" data-tracker-project={item.id} onClick={() => toggleDetails(item.id)} aria-expanded={expandedId === item.id} aria-controls={`project-detail-${item.id}`}>
               <span className="reference-logo convex-logo"><img src={projectMedia[index].logo} alt=""/></span>
               <span className="reference-row-copy"><span className="reference-row-heading"><b>{item.title}</b><ChevronDown size={15}/></span><small>{item.category}</small></span>
             </button>
             <div className="project-links-inline">
-              <a className="project-website project-live" href={item.link?.url} target="_blank" rel="noreferrer" title="Visit live website" aria-label={`Visit ${item.title} website`}><Globe size={18}/></a>
-              {item.repo?.url && <a className="project-website project-github" href={item.repo.url} target="_blank" rel="noreferrer" title="View source on GitHub" aria-label={`View ${item.title} GitHub repository`}><Github size={17}/></a>}
+              <a className="project-website project-live" data-tracker-project={item.id} href={item.link?.url} target="_blank" rel="noreferrer" title="Visit live website" aria-label={`Visit ${item.title} website`}><Globe size={18}/></a>
+              {item.repo?.url && <a className="project-website project-github" data-tracker-project={item.id} href={item.repo.url} target="_blank" rel="noreferrer" title="View source on GitHub" aria-label={`View ${item.title} GitHub repository`}><Github size={17}/></a>}
             </div>
           </div>
           <p className="experience-summary">{item.description}</p>
           <div className={`reference-inline-collapse ${expandedId === item.id ? 'is-open' : ''}`} id={`project-detail-${item.id}`} inert={expandedId !== item.id}>
             <div className="experience-detail">
               <p className="project-continuation">{item.highlights.join(' ')}</p>
-              <a className="experience-showcase" href={item.link?.url} target="_blank" rel="noreferrer" aria-label={`View ${item.title} live`}><img src={projectMedia[index].screenshot} alt={`${item.title} website preview`} loading="lazy"/></a>
+              <a className="experience-showcase" data-tracker-project={item.id} href={item.link?.url} target="_blank" rel="noreferrer" aria-label={`View ${item.title} live`}><img src={projectMedia[index].screenshot} alt={`${item.title} website preview`} loading="lazy"/></a>
             </div>
           </div>
         </article>)}
