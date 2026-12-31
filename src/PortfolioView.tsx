@@ -2,6 +2,7 @@ import { ArrowUpRight, FileText, Mail, Network, ChevronDown, Github, Globe, Clou
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { showcases, socialLinks } from './data'
+import { trackPortfolioEvent } from './analytics'
 import portrait from './assets/developer.jpeg'
 import pastPaperLogo from './assets/pastpaper-board-logo.png'
 import barberLogo from './assets/szcutz-logo.png'
@@ -104,6 +105,10 @@ export default function PortfolioView() {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('is-visible')
+          const section = entry.target.id
+          if (['projects', 'skills', 'about', 'achievements', 'education', 'interests', 'contact'].includes(section)) {
+            trackPortfolioEvent({ type: 'section_view', resourceId: section as 'projects' | 'skills' | 'about' | 'achievements' | 'education' | 'interests' | 'contact' })
+          }
           observer.unobserve(entry.target)
         }
       })
@@ -158,20 +163,20 @@ export default function PortfolioView() {
         <h2>Project Experience</h2>
         {projects.map((item, index) => <article className="experience-project" key={item.id}>
           <div className="experience-heading">
-            <button className="reference-row" data-tracker-project={item.id} onClick={() => toggleDetails(item.id)} aria-expanded={expandedId === item.id} aria-controls={`project-detail-${item.id}`}>
+            <button className="reference-row" data-tracker-action="project_expand" data-tracker-project={item.id} onClick={() => toggleDetails(item.id)} aria-expanded={expandedId === item.id} aria-controls={`project-detail-${item.id}`}>
               <span className="reference-logo convex-logo"><img src={projectMedia[index].logo} alt=""/></span>
               <span className="reference-row-copy"><span className="reference-row-heading"><b>{item.title}</b><ChevronDown size={15}/></span><small>{item.category}</small></span>
             </button>
             <div className="project-links-inline">
-              <a className="project-website project-live" data-tracker-project={item.id} href={item.link?.url} target="_blank" rel="noreferrer" title="Visit live website" aria-label={`Visit ${item.title} website`}><Globe size={18}/></a>
-              {item.repo?.url && <a className="project-website project-github" data-tracker-project={item.id} href={item.repo.url} target="_blank" rel="noreferrer" title="View source on GitHub" aria-label={`View ${item.title} GitHub repository`}><Github size={17}/></a>}
+              <a className="project-website project-live" data-tracker-action="project_live_click" data-tracker-project={item.id} href={item.link?.url} target="_blank" rel="noreferrer" title="Visit live website" aria-label={`Visit ${item.title} website`}><Globe size={18}/></a>
+              {item.repo?.url && <a className="project-website project-github" data-tracker-action="project_repo_click" data-tracker-project={item.id} href={item.repo.url} target="_blank" rel="noreferrer" title="View source on GitHub" aria-label={`View ${item.title} GitHub repository`}><Github size={17}/></a>}
             </div>
           </div>
           <p className="experience-summary">{item.description}</p>
           <div className={`reference-inline-collapse ${expandedId === item.id ? 'is-open' : ''}`} id={`project-detail-${item.id}`} inert={expandedId !== item.id}>
             <div className="experience-detail">
               <p className="project-continuation">{item.highlights.join(' ')}</p>
-              <a className="experience-showcase" data-tracker-project={item.id} href={item.link?.url} target="_blank" rel="noreferrer" aria-label={`View ${item.title} live`}><img src={projectMedia[index].screenshot} alt={`${item.title} website preview`} loading="lazy"/></a>
+              <a className="experience-showcase" data-tracker-action="project_live_click" data-tracker-project={item.id} href={item.link?.url} target="_blank" rel="noreferrer" aria-label={`View ${item.title} live`}><img src={projectMedia[index].screenshot} alt={`${item.title} website preview`} loading="lazy"/></a>
             </div>
           </div>
         </article>)}
@@ -195,7 +200,7 @@ export default function PortfolioView() {
         </div>
         <div className="achievement-category">
           <h3>Certificates</h3><p>Four HackerRank skill certifications, including SQL through advanced level.</p>
-          <div className="certificate-gallery">{certificates.map((item, index) => <button className="certificate-gallery-card" type="button" key={item.id} onClick={() => { setActiveCertificate(index); setCertificateZoom(1); setCertificateDrag({ x: 0, y: 0 }) }} aria-label={`View ${item.title} certificate`}><img src={item.image} alt={`${item.title} certificate awarded to Muhammad Hasnain Manga`} loading="lazy"/><strong>{item.title}<ArrowUpRight size={13}/></strong><small>{item.date}</small></button>)}</div>
+          <div className="certificate-gallery">{certificates.map((item, index) => <button className="certificate-gallery-card" type="button" key={item.id} data-tracker-action="certificate_open" data-tracker-item={item.id} onClick={() => { setActiveCertificate(index); setCertificateZoom(1); setCertificateDrag({ x: 0, y: 0 }) }} aria-label={`View ${item.title} certificate`}><img src={item.image} alt={`${item.title} certificate awarded to Muhammad Hasnain Manga`} loading="lazy"/><strong>{item.title}<ArrowUpRight size={13}/></strong><small>{item.date}</small></button>)}</div>
         </div>
       </section>
 

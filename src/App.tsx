@@ -3,7 +3,7 @@ import OverlayUI from './OverlayUI'
 import SnowfallOverlay from './SnowfallOverlay'
 import PortfolioView from './PortfolioView'
 import Lenis from 'lenis'
-import { installPortfolioTracking } from './analytics'
+import { installPortfolioTracking, trackPortfolioEvent } from './analytics'
 import { Component, lazy, Suspense, useEffect, useRef, useState, type ErrorInfo, type ReactNode } from 'react'
 
 const ChessBoard = lazy(() => import('./ChessBoard'))
@@ -40,6 +40,7 @@ export default function App(){
   const lenis=useRef<Lenis|null>(null)
   const switchView=(next:'3d'|'portfolio')=>{
     if(next===view)return
+    trackPortfolioEvent({ type: 'view_switch', resourceId: next })
     if(transitionTimer.current!==null)window.clearTimeout(transitionTimer.current)
     if(animationFrame.current!==null)window.cancelAnimationFrame(animationFrame.current)
     setTransitioning(true)
@@ -83,7 +84,7 @@ export default function App(){
       </nav>
     </header>
     {!phone && (view==='3d'||transitioning)&&<section className={`stage view-layer ${view==='3d'?'is-active':entering==='3d'?'is-entering':'is-leaving'}`} id="home" aria-label="Interactive 3D portfolio">
-      <BoardRenderBoundary onFailure={() => switchView('portfolio')}><Suspense fallback={null}><ChessBoard/></Suspense></BoardRenderBoundary><SnowfallOverlay/><OverlayUI openPortfolio={openPortfolio}/>
+      <BoardRenderBoundary onFailure={() => { trackPortfolioEvent({ type: 'load_failure', resourceType: 'site', resourceId: '3d_render' }); switchView('portfolio') }}><Suspense fallback={null}><ChessBoard/></Suspense></BoardRenderBoundary><SnowfallOverlay/><OverlayUI openPortfolio={openPortfolio}/>
     </section>}
     {(view==='portfolio'||transitioning)&&<div ref={portfolioLayer} className={`portfolio-layer view-layer ${view==='portfolio'?'is-active':entering==='portfolio'?'is-entering':'is-leaving'}`}><PortfolioView/></div>}
   </main>
